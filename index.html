@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIRA — Official</title>
+<meta name="description" content="Mira: a virtual artist. Calm energy. Loud presence.">
+<meta name="theme-color" content="#090b0e">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MIRA">
+<meta property="og:title" content="MIRA — Official">
+<meta property="og:description" content="A virtual artist. Calm energy. Loud presence.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mira portrait beside the name in serif type">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MIRA — Official">
+<meta name="twitter:description" content="A virtual artist. Calm energy. Loud presence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- MIRA — single-file site. Edit the DATA block in the script at the bottom. Assets in assets/ (reels in assets/reels). -->
+<style>
+:root{--ink:#090b0e;--ink2:#12161c;--ivory:#e9eeee;--ox:#2f4a43;--ox2:#a8b8b0;--silver:#8d9a9f;--olive:#6b6a45;--line:rgba(216,224,232,.14);
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;--pad:clamp(1.1rem,5vw,4rem)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ink);color:var(--ivory);font:400 1rem/1.6 var(--sans);overflow-x:hidden;}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ox2);outline-offset:3px}
+.eyebrow{font:600 .7rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--silver)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05}
+h2{font-size:clamp(2.2rem,8vw,4.5rem);margin:.6rem 0 1rem}h2 em{color:var(--ox2)}
+section{padding:clamp(4rem,12vw,8rem) var(--pad);position:relative}
+.btn{display:inline-block;padding:.9rem 1.5rem;border:1px solid var(--ivory);font:600 .75rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:.25s}
+.btn:hover{background:var(--ivory);color:var(--ink)}.btn.solid{background:var(--ox);border-color:var(--ox)}.btn.solid:hover{background:var(--ox2);border-color:var(--ox2);color:var(--ivory)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.note{font-size:.72rem;letter-spacing:.08em;color:var(--silver);border:1px dashed var(--line);display:inline-block;padding:.3rem .6rem}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem var(--pad);}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--ink),transparent);backdrop-filter:blur(6px);pointer-events:none}
+.logo,#burger{position:relative;z-index:2}
+.logo{font:700 1.15rem var(--serif);letter-spacing:.12em;text-decoration:none}.logo i{color:var(--ox2)}
+nav{display:flex;gap:1.6rem}nav a{font:600 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--silver)}nav a:hover{color:var(--ivory)}
+#burger{display:none;width:44px;height:44px;font-size:1.4rem}
+@media(max-width:800px){#burger{display:block}nav{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;transform:translateY(-100%);visibility:hidden;transition:transform .4s,visibility .4s}nav.open{transform:none;visibility:visible}nav a{font:500 2.4rem var(--serif);text-transform:none;letter-spacing:0;color:var(--ivory)}header{z-index:60}}
+/* hero */
+#home{min-height:100svh;display:grid;align-items:end;padding-top:7rem;overflow:hidden}
+#home .bg{position:absolute;inset:0;background:var(--ink) url(assets/mira-hero.jpg) 50% 30%/cover}
+#home .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 4%,rgba(9,11,14,.3) 55%,rgba(9,11,14,.55)),linear-gradient(90deg,rgba(47,74,67,.35),transparent 60%)}
+#home .in{position:relative;max-width:900px}
+h1{font-size:clamp(5rem,26vw,14rem);font-weight:500;letter-spacing:-.02em;margin:.8rem 0}h1 em{display:block;color:var(--ox2);font-style:italic;margin-left:.15em}
+.lede{max-width:34ch;font-size:1.1rem;margin-bottom:1.6rem}.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.07;background:repeating-radial-gradient(circle at 30% 20%,#fff 0 .5px,transparent .5px 3px)}
+/* sounds */
+#sounds{background:var(--ink2);border-block:1px solid var(--line)}
+.rel{display:grid;gap:2rem;margin-top:2rem}@media(min-width:900px){.rel{grid-template-columns:minmax(260px,380px) 1fr;gap:4rem}}
+.cover{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,var(--ox),var(--ink) 80%);padding:1rem}
+.cover img{width:100%;height:100%;object-fit:cover}
+canvas{width:100%;height:120px;display:block;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.vizmsg{font-size:.72rem;color:var(--silver);letter-spacing:.1em;margin-bottom:1.2rem}
+.tracks{list-style:none;padding:0}.tracks button{display:grid;grid-template-columns:2.2rem 1fr auto;width:100%;text-align:left;padding:.9rem 0;border-bottom:1px solid var(--line);min-height:48px}
+.tracks button:hover,.tracks .on button{color:var(--ox2)}.tracks small{color:var(--silver)}
+.links{margin-top:1.4rem}
+/* visions */
+#visions{padding-inline:0}#visions .head{padding-inline:var(--pad);max-width:900px}
+.car{position:relative;margin-top:2.5rem}
+.track{display:flex;gap:clamp(1rem,3vw,2.5rem);overflow-x:auto;padding:0 var(--pad) 1rem;scrollbar-width:none;align-items:flex-end}.track::-webkit-scrollbar{display:none}
+.track figure{flex:none;scroll-snap-align:center;cursor:zoom-in}.track figure:nth-child(even){margin-bottom:2.5rem}
+.track img{height:min(68svh,560px);width:auto;box-shadow:0 20px 50px #000a;transition:transform .6s}.track figure:hover img{transform:scale(1.02)}
+figcaption{margin-top:.8rem;font:500 1.1rem var(--serif)}figcaption span{display:block;font:600 .65rem var(--sans);letter-spacing:.2em;color:var(--silver);text-transform:uppercase}
+.ctl{display:flex;gap:.6rem;padding:1rem var(--pad) 0;align-items:center}.ctl button{width:48px;height:48px;border:1px solid var(--line);font-size:1.2rem}.ctl button:hover{border-color:var(--ivory)}
+dialog{background:var(--ink);color:var(--ivory);border:1px solid var(--line);max-width:min(94vw,900px);max-height:94svh;padding:1rem;margin:auto}dialog::backdrop{background:#000d}
+dialog img{max-height:68svh;width:auto;margin:0 auto 1rem}dialog button{float:right;padding:.4rem .8rem;border:1px solid var(--line)}
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#090b0e;transition:opacity 1s}#loader.out{opacity:0;pointer-events:none}#loader canvas{width:100%;height:100%;display:block}
+#skip{position:absolute;right:var(--pad);bottom:calc(1rem + env(safe-area-inset-bottom,0px));font:600 .65rem var(--sans);letter-spacing:.25em;text-transform:uppercase;color:var(--silver);padding:.9rem}body.ld{overflow:hidden}
+.mag p{font-size:.95rem;margin-bottom:.8rem}.mag h3{margin-bottom:1rem}
+/* reels */
+#reels{padding-inline:0}#reels .head{padding-inline:var(--pad);max-width:900px}
+.track figure.rl{cursor:pointer;position:relative}.track video{display:block;background:#000;box-shadow:0 20px 50px #000a}
+.rl.p video{height:min(66svh,520px);width:auto;aspect-ratio:9/16}.rl.l video{width:min(84vw,720px);height:auto;aspect-ratio:16/9}
+.rl:not(.on):after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:var(--ivory);text-shadow:0 2px 12px #000;pointer-events:none}
+/* room */
+#room{background:var(--ivory);color:var(--ink)}#room h2 em,#room .eyebrow{color:var(--ox)}#room .note{color:#555;border-color:#0003}
+.mag{display:grid;gap:1.5rem;margin-top:2rem}@media(min-width:800px){.mag{grid-template-columns:1.4fr 1fr 1fr}.mag article:first-child{grid-row:span 2}}
+.mag article{border-top:2px solid var(--ink);padding-top:1rem}.mag img{aspect-ratio:4/5;object-fit:cover;width:100%;margin-bottom:1rem;filter:grayscale(.5) contrast(1.05)}
+.mag article:first-child img{aspect-ratio:3/4}.mag h3{font-size:1.7rem;margin:.4rem 0}
+/* shop */
+.shop{display:grid;gap:1px;background:var(--line);margin-top:2rem;border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.prod{background:var(--ink);padding:1.2rem;display:flex;flex-direction:column;gap:.5rem}.prod .ph{aspect-ratio:4/3;background:var(--ink2) center/cover;display:grid;place-items:center;color:var(--silver);font-size:.7rem;letter-spacing:.2em}
+.prod h3{font-size:1.4rem}.prod p{font-size:.9rem;color:var(--silver);flex:1}.price{font:600 .85rem var(--sans);letter-spacing:.1em}
+/* about */
+#about{display:grid;gap:2.5rem}@media(min-width:900px){#about{grid-template-columns:.8fr 1fr;align-items:center;gap:5rem}}
+#about img{width:100%;max-width:460px;border:1px solid var(--line);justify-self:center}
+blockquote{font:italic 500 clamp(1.4rem,4vw,2rem)/1.3 var(--serif);border-left:3px solid var(--ox);padding-left:1rem;margin:1.5rem 0}
+footer{padding:3rem var(--pad);border-top:1px solid var(--line);display:grid;gap:1.5rem;color:var(--silver);font-size:.85rem}footer nav{flex-wrap:wrap;gap:1rem 1.4rem}
+/* player */
+#player{position:fixed;inset:auto 0 0;z-index:55;background:rgba(14,13,13,.96);border-top:1px solid var(--line);padding:.6rem var(--pad);display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:center}
+#pinfo{min-width:0}#ptitle{font:500 1rem var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pstat{font-size:.7rem;color:var(--silver);letter-spacing:.08em}
+.pc{display:flex;align-items:center;gap:.2rem}.pc button{width:44px;height:44px;font-size:1.1rem}#pp{border:1px solid var(--ivory);border-radius:50%}
+.bar{grid-column:1/-1;display:flex;gap:.7rem;align-items:center;font-size:.7rem;color:var(--silver)}.bar input[type=range]{flex:1;accent-color:var(--ox2);min-width:0}#vol{display:none;flex:none!important;width:80px}
+@media(min-width:800px){#vol{display:block}}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+.btn.solid:hover{color:var(--ink)}.mag img{filter:grayscale(.15)}
+.tbl{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:2rem}.tbl img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:2rem var(--pad) 3rem;max-width:900px}.duo img{aspect-ratio:3/4;width:100%;object-fit:cover}@media(min-width:800px){.duo{grid-template-columns:repeat(4,1fr);max-width:none}}
+#room{color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading"><canvas id="lc"></canvas><button id="skip">Skip</button></div>
+<div class="grain" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#home">MIRA<i>.</i></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+<main>
+<section id="home">
+  <div class="bg" role="img" aria-label="Mira walking along the shoreline at dusk"></div>
+  <div class="in">
+    <p class="eyebrow">Virtual artist · The African Medusa</p>
+    <h1>Mira</h1>
+    <p class="lede">Calm energy. Loud presence.</p>
+    <div class="row"><a class="btn solid" href="#table">Mira’s Table</a><a class="btn" href="#besties">Mira × Juno</a></div>
+  </div>
+</section>
+
+<section id="table">
+  <div class="rv" style="max-width:640px">
+    <p class="eyebrow">Mira’s Table</p>
+    <h2>Good food, no <em>theatrics</em></h2>
+    <p>Simple, high-protein, glow-focused recipes and late-night kitchen rituals. Cast iron, fresh herbs, sea salt and patience.</p>
+  </div>
+  <div class="tbl rv"><img src="assets/mira-table-1.jpg" alt="Mira at the kitchen counter with fresh herbs" loading="lazy"><img src="assets/mira-table-2.jpg" alt="Mira plating squid-ink pasta" loading="lazy"><img src="assets/mira-table-3.jpg" alt="Mira basting salmon in a cast-iron pan" loading="lazy"></div>
+</section>
+
+<section id="reels" style="padding-inline:0">
+  <div class="head rv" style="padding-inline:var(--pad);max-width:900px">
+    <p class="eyebrow">Motion</p>
+    <h2>Short <em>reels</em></h2>
+    <p>Quiet moments, slow walks and kitchen rituals. Tap to play.</p>
+  </div>
+  <div class="car"><div class="track" id="rtrack" tabindex="0" aria-label="Reels"></div>
+    <div class="ctl"><button id="rprev" aria-label="Previous reel">←</button><button id="rnext" aria-label="Next reel">→</button><button id="rtog" aria-label="Pause motion">⏸</button></div></div>
+</section>
+
+<section id="besties" style="padding-inline:0">
+  <div class="head rv" style="padding-inline:var(--pad);max-width:900px">
+    <p class="eyebrow">Mira × Juno</p>
+    <h2>Two worlds, <em>one frame</em></h2>
+    <p>Different energy, same room. Best friends and creative partners-in-crime, with joint reels, duets and experiments.</p>
+    <p style="margin-top:1.2rem"><a class="btn solid" href="https://kurovialabs.github.io/JUNO/" target="_blank" rel="noopener">Meet Juno</a></p>
+  </div>
+  <div class="duo rv"><img src="assets/duo-studio.jpg" alt="Mira and Juno in the studio" loading="lazy"><img src="assets/duo-kitchen.jpg" alt="Mira feeding Juno a taste from the pan" loading="lazy"><img src="assets/duo-gym.jpg" alt="Mira and Juno at the gym" loading="lazy"><img src="assets/duo-roof.jpg" alt="Mira and Juno on a rooftop" loading="lazy"></div>
+  <div class="car"><div class="track" id="dtrack" tabindex="0" aria-label="Mira and Juno reels"></div>
+    <div class="ctl"><button id="dprev" aria-label="Previous reel">←</button><button id="dnext" aria-label="Next reel">→</button><button id="dtog" aria-label="Pause motion">⏸</button></div></div>
+</section>
+
+<section id="room">
+  <p class="eyebrow">Mira’s Room</p>
+  <h2>Notes from the <em>stillness</em></h2>
+  <p style="max-width:46ch">Short thoughts, in her own voice.</p>
+  <div class="mag" id="mag"></div>
+</section>
+
+<section id="about">
+  <img src="assets/mira-about.jpg" alt="Mira seated at a marble table" loading="lazy">
+  <div class="rv">
+    <p class="eyebrow">About Mira</p>
+    <h2>The grounded <em>siren</em></h2>
+    <p>Mira is a virtual artist. Where Juno is kinetic and chaotic-playful, Mira is slow, deliberate and quietly confident, with a mischievous streak. Unhurried, dry-witted and warm, she drops one deadpan line that shifts the whole room.</p>
+    <blockquote>“Beauty that captivates. A heart that disarms.”</blockquote>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">MIRA<i>.</i></a>
+  <nav id="fnav" aria-label="Footer"></nav>
+  <div class="row" id="social"></div>
+  <p>Mira is a virtual artist. © <span id="yr"></span></p>
+</footer>
+
+<script>
+/* ================= DATA — edit here ================= */
+const NAV=[["home","Home"],["table","Table"],["reels","Reels"],["besties","Besties"],["room","Room"],["about","About"]];
+// Reels live in assets/reels (.mp4 + .jpg poster). "p" = portrait, "l" = landscape.
+const REELS=[["reel-01","p"],["reel-02","p"],["reel-03","p"],["reel-04","p"],["reel-05","p"],["reel-06","p"],["reel-07","p"],["reel-08","p"],["reel-09","p"],["reel-10","p"],["reel-11","p"]];
+const DUO=[["duo-01","p"],["duo-02","p"],["duo-03","p"],["duo-04","p"]];
+const JOURNAL=[
+ {tag:"Journal · 01",title:"On Stillness",img:"assets/mira-sofa.jpg",text:["Everyone is in a rush to be the loudest person in the frame. I prefer the quiet before the shutter clicks.","You don’t have to chase what is already aligned with you. You just stand still and let the light find the edges."]},
+ {tag:"Journal · 02",title:"Midnight in the Kitchen",img:"assets/duo-kitchen.jpg",text:["Good food doesn’t need theatrics. Cast iron, fresh herbs, sea salt, and patience.","Half the time Juno is leaning over the counter trying to steal a bite before the plate is even finished, and honestly, that’s the best review a recipe can get."]},
+ {tag:"Journal · 03",title:"Two Worlds, One Frame",img:"assets/duo-studio.jpg",text:["Juno moves like static electricity: all sharp angles, fast ideas, and zero hesitation. I move like deep water.","We weren’t designed to look alike or think alike, which is exactly why putting us in the same room works every single time."]}];
+const SOCIALS=[]; // add {name:"Instagram",url:"https://..."} once accounts are final
+const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* ---------- nav ---------- */
+NAV.forEach(([id,l])=>{$("#nav").insertAdjacentHTML("beforeend",`<a href="#${id}">${l}</a>`);$("#fnav").insertAdjacentHTML("beforeend",`<a href="#${id}">${l}</a>`)});
+const burger=$("#burger"),nav=$("#nav");
+const setNav=o=>{nav.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":""};
+burger.onclick=()=>setNav(!nav.classList.contains("open"));nav.onclick=e=>{if(e.target.tagName=="A")setNav(false)};
+addEventListener("keydown",e=>{if(e.key=="Escape")setNav(false)});
+$("#yr").textContent=new Date().getFullYear();
+$("#social").innerHTML=SOCIALS.filter(s=>s.url).map(s=>`<a class="btn" href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a>`).join("");
+
+
+const JL=`<a href="https://kurovialabs.github.io/JUNO/" target="_blank" rel="noopener">Juno ↗</a>`;$("#nav").insertAdjacentHTML("beforeend",JL);$("#fnav").insertAdjacentHTML("beforeend",JL);
+const au={paused:true,pause(){}};
+function loopCar(tr,n,tog,prev,next){let pos=0,last=0,stopped=false,hover=false,init=false;
+ const unit=()=>tr.children[n].offsetLeft-tr.children[0].offsetLeft;
+ const lab=()=>{tog.textContent=stopped?"▶":"⏸";tog.setAttribute("aria-label",stopped?"Resume motion":"Pause motion")};
+ const stop=()=>{stopped=true;lab()};
+ tr.addEventListener("pointerdown",stop);tr.addEventListener("focusin",()=>{if(!tr.matches(":hover"))stop()});
+ tr.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse")hover=true});tr.addEventListener("pointerleave",()=>hover=false);
+ tr.addEventListener("scroll",()=>{if(!(stopped||hover)||!init)return;const u=unit(),l=tr.scrollLeft;if(l>=2*u)tr.scrollLeft=l-u;else if(l<=0)tr.scrollLeft=l+u},{passive:true});
+ tog.onclick=()=>{stopped=!stopped;lab();if(!stopped)pos=tr.scrollLeft};
+ const step=d=>{stop();const w=tr.children[0].offsetWidth+parseFloat(getComputedStyle(tr).gap);tr.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})};
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ if(reduce){stopped=true;tog.hidden=true}lab();
+ (function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;const u=unit();
+  if(u>0&&!init){init=true;tr.scrollLeft=pos=u}
+  if(init&&!stopped&&!hover&&!document.hidden){pos+=38*dt;if(pos>=2*u)pos-=u;tr.scrollLeft=pos}else if(init)pos=tr.scrollLeft;
+  requestAnimationFrame(tick)})(0)}
+
+/* ---------- reels: one at a time, tap to play ---------- */
+function reelsInto(tr,list,label){for(let c=0;c<3;c++)list.forEach(([n,o],i)=>{const f=E("figure","rl "+o,`<video src="assets/reels/${n}.mp4" poster="assets/reels/${n}.jpg" playsinline preload="none" loop aria-label="${label} ${i+1}"></video>`);const v=f.firstChild;
+ if(c)f.setAttribute("aria-hidden","true");
+ v.onplay=()=>{document.querySelectorAll("video").forEach(x=>{if(x!==v)x.pause()});f.classList.add("on");v.controls=true};
+ v.onpause=()=>{if(v.ended||v.currentTime===0){f.classList.remove("on");v.controls=false}};
+ f.onclick=e=>{if(e.target===v&&v.controls)return;v.paused?v.play():v.pause()};tr.appendChild(f)})}
+reelsInto($("#rtrack"),REELS,"Mira reel");loopCar($("#rtrack"),REELS.length,$("#rtog"),$("#rprev"),$("#rnext"));
+reelsInto($("#dtrack"),DUO,"Mira and Juno reel");loopCar($("#dtrack"),DUO.length,$("#dtog"),$("#dprev"),$("#dnext"));
+$("#mag").innerHTML=JOURNAL.map(j=>`<article class="rv"><img src="${esc(j.img)}" alt="" loading="lazy" width="700" height="875"><p class="eyebrow">${esc(j.tag)}</p><h3>${esc(j.title)}</h3>${j.text.map(t=>`<p>${esc(t)}</p>`).join("")}</article>`).join("");
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+
+
+/* ---------- loader: "The Medusa Gaze" — a hairline parts like an eyelid ---------- */
+(function(){const L=$("#loader");let seen=0;try{seen=sessionStorage.getItem("mira_seen")}catch(e){}
+ if(seen||reduce){L.remove();return}
+ document.body.classList.add("ld");let end=false;
+ const done=()=>{if(end)return;end=true;L.classList.add("out");document.body.classList.remove("ld");setTimeout(()=>L.remove(),1100);try{sessionStorage.setItem("mira_seen","1")}catch(e){}};
+ $("#skip").onclick=done;
+ const cv=$("#lc"),c=cv.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2),W=cv.width=innerWidth*dpr,H=cv.height=innerHeight*dpr;
+ const img=new Image();let started=false;
+ const go=()=>{if(started)return;started=true;Promise.race([document.fonts.load('600 48px "Cormorant Garamond"'),new Promise(r=>setTimeout(r,900))]).then(run)};img.onload=go;img.onerror=go;img.src="assets/mira-eyes.jpg";setTimeout(go,3000);
+ function run(){const ok=img.naturalWidth>0,t0=performance.now(),ey=H*.42;let cx,cy,cw,ch;
+  if(ok){const r=Math.max(W/img.width,H/img.height);cw=img.width*r;ch=img.height*r;cx=(W-cw)/2;cy=Math.min(0,Math.max(H-ch,ey-ch*.39))}
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a))),fs=Math.min(W*.24,130*dpr),ty=H*.8;
+  (function frame(now){if(end)return;const t=(now-t0)/1000;c.fillStyle="#090b0e";c.fillRect(0,0,W,H);
+   const ln=ease(cl(t,0,.9)),op=ease(cl(t,.9,3.4)),fu=ease(cl(t,3.2,4.3));
+   if(ok&&op>0){const hh=H*.17*op,hw=W*(.28+.72*op);c.save();c.beginPath();c.moveTo(W/2-hw,ey);c.quadraticCurveTo(W/2,ey-2*hh,W/2+hw,ey);c.quadraticCurveTo(W/2,ey+2*hh,W/2-hw,ey);c.clip();
+    const z=1+.05*t;c.translate(W/2,ey);c.scale(z,z);c.translate(-W/2,-ey);c.globalAlpha=.9;c.drawImage(img,cx,cy,cw,ch);c.restore()}
+   if(ok&&fu>0){c.globalAlpha=fu*.9;c.drawImage(img,cx,cy,cw,ch);c.globalAlpha=1}
+   const g=c.createLinearGradient(0,H*.5,0,H);g.addColorStop(0,"rgba(9,11,14,0)");g.addColorStop(1,"rgba(9,11,14,.9)");c.fillStyle=g;c.fillRect(0,H*.5,W,H*.5);
+   c.strokeStyle=`rgba(216,224,232,${.85*(1-op*.75)})`;c.lineWidth=dpr;c.beginPath();c.moveTo(W/2-W*.45*ln,ey);c.lineTo(W/2+W*.45*ln,ey);c.stroke();
+   c.font=`600 ${fs}px "Cormorant Garamond",Georgia,serif`;c.textBaseline="alphabetic";const sp=fs*.22,ws=[..."MIRA"].map(ch=>c.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+sp*3;let x=(W-tw)/2;
+   [..."MIRA"].forEach((ch,i)=>{c.globalAlpha=ease(cl(t,2.6+i*.2,3.4+i*.2));c.fillStyle="#e9eeee";c.fillText(ch,x,ty);x+=ws[i]+sp});
+   c.globalAlpha=ease(cl(t,3.7,4.5))*.85;c.font=`500 ${fs*.17}px "Plus Jakarta Sans",system-ui,sans-serif`;c.fillStyle="#a8b8b0";const tg="CALM ENERGY. LOUD PRESENCE.";c.textAlign="center";c.fillText(tg.split("").join("\u200A"),W/2,ty+fs*.4);c.textAlign="left";c.globalAlpha=1;
+   if(t>5.3)return done();requestAnimationFrame(frame)})(t0)}
+})();
+</script>
+</body>
+</html>
